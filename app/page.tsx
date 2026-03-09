@@ -1,6 +1,6 @@
 import prisma from "@/lib/db";
 import { format } from "date-fns";
-import PdfUploadButton from "@/components/PdfUploadButton";
+import SppsUploadButton from "@/components/SppsUploadButton";
 import { FileText, Clock, FileCheck } from "lucide-react";
 
 export const dynamic = 'force-dynamic'; // ensure it fetches fresh data
@@ -20,7 +20,7 @@ export default async function Dashboard() {
             </h1>
             <p className="text-gray-500 mt-2">Manage GM Quality SPPS and Sorting Projects</p>
           </div>
-          <PdfUploadButton />
+          <SppsUploadButton />
         </header>
 
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
@@ -53,7 +53,7 @@ export default async function Dashboard() {
                       <td className="py-4 px-6">
                         <div className="flex items-center justify-center gap-4">
                           <a
-                            href={`/api/projects/${proj.id}/documents?type=work-instruction`}
+                            href={`/api/documents/${proj.id}?type=work-instruction`}
                             target="_blank"
                             className="flex flex-col items-center gap-1 text-xs text-blue-600 hover:text-blue-800 transition-colors"
                             title="Work Instruction"
@@ -62,7 +62,7 @@ export default async function Dashboard() {
                             <span>WI</span>
                           </a>
                           <a
-                            href={`/api/projects/${proj.id}/documents?type=service-agreement`}
+                            href={`/api/documents/${proj.id}?type=service-agreement`}
                             target="_blank"
                             className="flex flex-col items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 transition-colors"
                             title="Service Agreement"
@@ -71,7 +71,7 @@ export default async function Dashboard() {
                             <span>SA</span>
                           </a>
                           <a
-                            href={`/api/projects/${proj.id}/documents?type=time-study`}
+                            href={`/api/documents/${proj.id}?type=time-study`}
                             target="_blank"
                             className="flex flex-col items-center gap-1 text-xs text-orange-600 hover:text-orange-800 transition-colors"
                             title="Time Study"
