@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id                  String    @id @default(uuid())
+  supplierName        String
+  partNumbers         String
+  location            String
+  qaEngineerName      String
+  qaEngineerEmail     String?
+  contactPerson       String
+  contactEmail        String?
+  sortingInstructions String?
+  defectDescription   String?
+  witnessMark         String?
+  certificationMark   String?
+  rejectionTagInst    String?
+  dunnageLabelInst    String?
+  sortOpenDate        DateTime?
+  projectCloseDate    DateTime?
+  status              String    @default("New") // New, Pending Approval, Sorting Started, Closed
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
